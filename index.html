@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F6B45">
+<meta name="robots" content="noindex, nofollow">
+<title>特売チェック</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#F5F6F3;--card:#FFFFFF;--ink:#1C1F1D;--sub:#5B635E;--sub2:#3E4541;--line:#ECEEEB;--border:#D5D9D5;--green:#1F6B45;--green-bg:#E7F3EC;--hot:#B4430C;--hot-ink:#8A3208;--hot-bg:#FCEEE5;--gray:#ECEEEB}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+a{color:var(--green);text-decoration:none}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:16px 16px calc(88px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1{margin:2px 0 0;font-size:24px}
+h2{margin:0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.meta{font-size:12px;color:var(--sub)}
+.iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--border);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.card{background:var(--card);border-radius:16px}
+.pad{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.secthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.list{background:#fff;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.grow{flex:1;min-width:0}
+.name{font-size:14px;font-weight:500}
+.small{font-size:12px;color:var(--sub)}
+.price{font-size:16px;font-weight:700;text-align:right;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.b-hot{color:#fff;background:var(--hot)}.b-soon{color:var(--hot-ink);background:var(--hot-bg)}.b-gray{color:var(--ink);background:var(--gray)}.b-green{color:var(--green);background:var(--green-bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chips.scroll .chip{flex-shrink:0}
+.chip{height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#E3E6E2;border-radius:12px;padding:4px}
+.seg button{height:36px;border:none;border-radius:9px;background:transparent;cursor:pointer;font-size:13px;color:var(--sub2)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700}
+.field{height:48px;border-radius:12px;border:1px solid var(--border);background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;min-width:0}
+.field input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:16px}
+.primary{height:48px;border-radius:12px;border:none;background:var(--green);color:#fff;font-weight:700;cursor:pointer;padding:0 16px;white-space:nowrap;flex-shrink:0}
+.ghost{height:44px;border-radius:12px;border:1px solid var(--border);background:#fff;cursor:pointer;padding:0 14px;white-space:nowrap;flex-shrink:0}
+.addbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.best{background:var(--green-bg)}
+.rank{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--gray);flex-shrink:0}
+.best .rank{background:var(--green);color:#fff}
+.best .price{color:var(--green)}
+.note{font-size:11px;color:var(--sub);text-align:center}
+.warn{background:var(--hot-bg);color:var(--hot-ink);border-radius:12px;padding:10px 12px;font-size:13px}
+.empty{padding:20px 14px;text-align:center;color:var(--sub);font-size:13px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E3E6E2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{height:64px;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--sub);cursor:pointer}
+nav.tabs button.on{color:var(--green);font-weight:700}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.bars{height:80px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end}
+.bars div{background:#CBD3CE;border-radius:4px 4px 0 0;min-height:2px}
+.bars div.cur{background:var(--green)}
+.bars div.none{background:none;border:1px dashed #CBD3CE;height:100%;border-radius:4px}
+.listchip{height:34px;padding:0 6px 0 12px;border-radius:17px;background:var(--gray);display:inline-flex;align-items:center;gap:4px;font-size:13px}
+.listchip button{width:26px;height:26px;border:none;background:none;cursor:pointer;color:var(--sub);font-size:16px;line-height:1}
+.hide{display:none!important}
+:focus-visible{outline:3px solid #7FB89A;outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav class="tabs" aria-label="メインメニュー" id="tabs"></nav>
+
+<script>
+'use strict';
+// ===== 基本 =====
+const $app = document.getElementById('app');
+const $tabs = document.getElementById('tabs');
+const LS = { pass: 'tc.pass', list: 'tc.list', hidden: 'tc.hidden', demo: 'tc.demo' };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const todayJst = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+const addDays = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+const md = (iso) => { if (!iso) return ''; const d = new Date(iso + 'T00:00:00Z'); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${WD[d.getUTCDay()]})`; };
+const yen = (v) => v == null ? '' : '¥' + Math.round(v).toLocaleString('ja-JP');
+const ICON = {
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  flyer: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  chart: '<path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  reload: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  back: '<path d="M15 18l-6-6 6-6"/>'
+};
+const svg = (name, size = 22, color = 'currentColor') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+
+// ===== 復号(scripts/lib/crypto.mjs と同じ形式) =====
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decryptBox(box, pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(box.salt), iterations: box.iterations || 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+// ===== デモ用データ(架空の店と価格) =====
+function demoData() {
+  const t = todayJst(), t1 = addDays(t, 1), t3 = addDays(t, 3), t6 = addDays(t, 6);
+  const S = [
+    { id: 'a', name: 'デモスーパーA 駅前店', short: 'スーパーA', kind: 'super', source: 'tokubai' },
+    { id: 'b', name: 'デモスーパーB 中央店', short: 'スーパーB', kind: 'super', source: 'tokubai' },
+    { id: 'c', name: 'デモスーパーC', short: 'スーパーC', kind: 'super', source: 'official' },
+    { id: 'd', name: 'デモドラッグD', short: 'ドラッグD', kind: 'drug', source: 'tokubai' }
+  ];
+  const I = (storeId, name, group, category, price, size, unit, from, to, extra = {}) => ({ id: storeId + name, storeId, name, group, category, price, size, unit, from, to, multiBuy: null, discountPercent: null, condition: null, needsReview: false, ...extra });
+  const items = [
+    I('a', 'いちご', 'いちご', '果物', 537, '1パック', null, t, t),
+    I('b', 'いちご', 'いちご', '果物', 720, '1パック', null, t3, t3),
+    I('a', '若鶏もも肉', '鶏もも肉', '肉', 138, '100g当り', { value: 138, label: '100gあたり' }, t, t6),
+    I('b', '若鶏モモ肉(解凍品)', '鶏もも肉', '肉', 120, '100g当り', { value: 120, label: '100gあたり' }, t3, t3),
+    I('b', 'みかん', 'みかん', '果物', 480, '1袋', null, t3, t3),
+    I('a', '真穴みかん', 'みかん', '果物', 734, '1袋', null, t, t1),
+    I('a', '天然水 2L', '天然水 2L', '飲料', 591, '2L×6', { value: 4.9, label: '100mlあたり' }, t1, t1, { condition: 'お1人様1ケース限り' }),
+    I('c', 'コーラ', '炭酸飲料', '飲料', 107, '700ml', { value: 15.3, label: '100mlあたり' }, t, t6),
+    I('a', 'サイダー', '炭酸飲料', '飲料', 84, '500ml', { value: 16.8, label: '100mlあたり' }, t, t6),
+    I('b', 'オリジナル牛乳', '牛乳', '乳製品・卵', 225, '1L', { value: 22.2, label: '100mlあたり' }, t3, t3, { multiBuy: { qty: 2, price: 443, each: 221.5 } }),
+    I('a', 'キャノーラ油', 'キャノーラ油', '調味料・加工食品', 321, '1000g', { value: 32.1, label: '100gあたり' }, t1, t1, { condition: 'お1人様1点限り' }),
+    I('a', '黒毛和牛 肩ロース', '牛肉', '肉', null, null, null, t1, t1, { discountPercent: 30, needsReview: true, reviewReason: '「30%引」だけで値段が書かれていない' }),
+    I('d', 'ティッシュ 5箱', 'ティッシュ', '日用品', 272, '150組×5箱', { value: 54.4, label: '1箱あたり' }, t, t3)
+  ];
+  const history = {};
+  for (const it of items) if (it.price != null) (history[it.group] ||= []).push({ date: t, storeId: it.storeId, value: it.unit ? it.unit.value : it.price, label: it.unit ? it.unit.label : (it.size || '1点'), price: it.price, name: it.name });
+  return { version: 1, demo: true, generatedAt: new Date().toISOString(), today: t, area: { name: 'デモ駅' }, stores: S.map((s) => ({ ...s, leaflets: [{ id: 'demo', url: null, from: t, to: t6, itemCount: items.filter((i) => i.storeId === s.id).length, reviewCount: 0 }], textItems: 0, error: null })), items, history };
+}
+
+// ===== 状態 =====
+const state = { tab: 'home', data: null, error: null, loading: true, settings: false, query: '', cat: '', mbStore: 'all', mbView: 'pick', noteQuery: '', storeFilter: 'super' };
+
+async function load(force) {
+  state.loading = true; state.error = null; render();
+  if (store.get(LS.demo, false)) { state.data = demoData(); state.loading = false; render(); return; }
+  const pass = store.get(LS.pass, '');
+  if (!pass) { state.loading = false; state.data = null; render(); return; }
+  try {
+    const res = await fetch('data/latest.enc.json' + (force ? '?t=' + Date.now() : ''), { cache: force ? 'reload' : 'no-cache' });
+    if (!res.ok) throw new Error(res.status === 404 ? 'まだデータがありません。GitHub Actions の初回実行を待つか、手動で実行してください。' : 'データを読み込めませんでした(' + res.status + ')');
+    const box = await res.json();
+    try { state.data = await decryptBox(box, pass); }
+    catch { throw new Error('合言葉が違うため、データを開けませんでした。設定で合言葉を確かめてください。'); }
+  } catch (e) { state.error = e.message; }
+  state.loading = false; render();
+}
+
+// ===== データの見方 =====
+const today = () => todayJst();
+const hidden = () => new Set(store.get(LS.hidden, []));
+function stores() { return (state.data?.stores || []).filter((s) => !hidden().has(s.id)); }
+function storeById(id) { return (state.data?.stores || []).find((s) => s.id === id) || { short: '?', name: '?' }; }
+function items() {
+  const h = hidden(), t = today();
+  return (state.data?.items || []).filter((i) => !h.has(i.storeId) && (!i.to || i.to >= t));
+}
+const validToday = (i) => { const t = today(); return (!i.from || i.from <= t) && (!i.to || i.to >= t); };
+const cmpVal = (i) => i.multiBuy ? (i.unit ? i.unit.value : i.multiBuy.each) : (i.unit ? i.unit.value : (i.price ?? Infinity));
+function whenBadge(i) {
+  const t = today();
+  if (i.to === t) return '<span class="badge b-hot">今日まで</span>';
+  if (i.to === addDays(t, 1)) return '<span class="badge b-soon">明日まで</span>';
+  if (i.from && i.from > t) return `<span class="badge b-gray">${i.from === i.to ? md(i.from) + 'だけ' : md(i.from) + '〜'}</span>`;
+  if (i.to) return `<span class="badge b-gray">〜${md(i.to)}</span>`;
+  return '';
+}
+// 表記ゆれをそろえて探す(鶏/とり/どり、豚/ぶた、カタカナ/ひらがな など)
+const SYN = [[/[とど]り|トリ|ドリ/g, '鶏'], [/ぶた|ブタ/g, '豚'], [/ぎゅう|ギュウ/g, '牛'], [/たまご|タマゴ|玉子/g, '卵'], [/苺|イチゴ/g, 'いちご'], [/ミカン|蜜柑/g, 'みかん'], [/ミルク/g, '牛乳'], [/モモ/g, 'もも'], [/\s/g, '']];
+const fold = (s) => SYN.reduce((t, [re, to]) => t.replace(re, to), String(s || '').normalize('NFKC'));
+function matches(i, word) {
+  const w = fold(word); if (!w) return true;
+  return fold([i.name, i.group, i.category, i.maker].join(' ')).includes(w);
+}
+
+// 買い物リスト: 店ごとに「今日買う場合」と「期間中で一番安い日に買う場合」の合計
+function listTotals(words) {
+  return stores().map((s) => {
+    const mine = items().filter((i) => i.storeId === s.id && i.price != null);
+    const pick = (cands) => cands.sort((a, b) => (a.multiBuy ? a.multiBuy.each : a.price) - (b.multiBuy ? b.multiBuy.each : b.price))[0];
+    const todayPicks = [], laterPicks = [];
+    for (const w of words) {
+      const c = mine.filter((i) => matches(i, w));
+      const t = pick(c.filter(validToday)); if (t) todayPicks.push({ w, i: t });
+      const l = pick(c.slice()); if (l) laterPicks.push({ w, i: l });
+    }
+    const sum = (ps) => ps.reduce((a, p) => a + p.i.price, 0);
+    const lastDay = laterPicks.reduce((a, p) => (p.i.from && p.i.from > a ? p.i.from : a), today());
+    return { s, todayPicks, laterPicks, todaySum: sum(todayPicks), laterSum: sum(laterPicks), lastDay };
+  });
+}
+
+// いつもの値段(記録の中央値)と比べた値下げ率
+function usualDiscount(i) {
+  const recs = (state.data?.history?.[i.group] || []).filter((r) => r.date < today() && r.label === (i.unit ? i.unit.label : (i.size || '1点')));
+  if (recs.length < 3 || i.price == null) return null;
+  const vals = recs.map((r) => r.value).sort((a, b) => a - b);
+  const median = vals[Math.floor(vals.length / 2)];
+  const v = cmpVal(i);
+  const pct = Math.round((1 - v / median) * 100);
+  return pct > 0 ? { pct, median } : null;
+}
+
+// ===== 画面 =====
+function itemRow(i, { add = true, showStore = true } = {}) {
+  const s = storeById(i.storeId);
+  const sub = [showStore ? s.short : null, i.size, i.condition].filter(Boolean).join('・');
+  const extra = i.multiBuy ? `<div class="small">${i.multiBuy.qty}点で${yen(i.multiBuy.price)}</div>` : (i.unit ? `<div class="small">${esc(i.unit.label)} ${yen(i.unit.value)}</div>` : '');
+  const price = i.price != null ? yen(i.price) : (i.discountPercent ? `−${i.discountPercent}%` : '');
+  return `<div class="row"><div class="grow"><div class="name">${esc(i.name)}</div><div class="small">${esc(sub)}</div></div>
+    <div style="text-align:right"><div class="price">${price}</div>${extra}<div>${whenBadge(i)}</div></div>
+    ${add ? `<button class="addbtn" data-add="${esc(i.group)}" aria-label="${esc(i.group)}を買い物リストに追加">${svg('plus', 20, 'var(--green)')}</button>` : ''}</div>`;
+}
+
+function header() {
+  const d = state.data;
+  const n = stores().length;
+  const meta = d ? `<button class="chip" data-act="settings" style="height:28px;padding:0 10px;font-size:12px;color:var(--green);border-color:#B9D9C6">${esc(d.area?.name || '')}周辺・${n}店 ▾</button> <span class="meta">${d.demo ? 'デモデータ' : md(d.today) + 'に取得'}</span>` : '';
+  return `<div class="top"><div><div>${meta}</div><h1>特売チェック</h1></div>
+    <div style="display:flex;gap:8px"><button class="iconbtn" data-act="settings" aria-label="お店と設定">${svg('pin', 20)}</button>
+    <button class="iconbtn" data-act="reload" aria-label="データを読み込み直す">${svg('reload', 20)}</button></div></div>`;
+}
+
+function viewHome() {
+  const words = store.get(LS.list, ['いちご', '鶏もも肉', 'みかん']);
+  const totals = listTotals(words).filter((t) => t.laterPicks.length).sort((a, b) => b.todayPicks.length - a.todayPicks.length || a.todaySum - b.todaySum);
+  const bestToday = totals.filter((t) => t.todayPicks.length).sort((a, b) => b.todayPicks.length - a.todayPicks.length || a.todaySum - b.todaySum)[0];
+  const bestLater = totals.slice().sort((a, b) => b.laterPicks.length - a.laterPicks.length || a.laterSum - b.laterSum)[0];
+  const t = today();
+  const ending = items().filter((i) => !i.needsReview && i.price != null && (i.to === t || i.to === addDays(t, 1)) && validToday(i)).sort((a, b) => a.to.localeCompare(b.to)).slice(0, 6);
+  const breakdown = (ps) => ps.map((p) => `${esc(p.w)}: ${esc(p.i.name)} ${yen(p.i.price)}${p.i.from > t ? '(' + md(p.i.from) + ')' : ''}`).join('<br>');
+  let totalHtml = '<div class="empty">リストの品は、今のチラシに見つかりませんでした</div>';
+  if (bestToday || bestLater) {
+    totalHtml = '';
+    if (bestToday) totalHtml += `<details class="best" style="border-radius:12px;padding:12px"><summary style="display:flex;align-items:center;gap:10px"><div class="grow"><div class="small" style="color:var(--green);font-weight:700">今日(${md(t)})買うなら</div><div style="font-size:15px;font-weight:500">${esc(bestToday.s.name)}</div><div class="small">${bestToday.todayPicks.length}/${words.length}品が見つかりました</div></div><div style="font-size:22px;font-weight:700;color:var(--green)">${yen(bestToday.todaySum)}</div></summary><div class="small" style="margin-top:8px">${breakdown(bestToday.todayPicks)}</div></details>`;
+    if (bestLater && bestLater.lastDay > t && (!bestToday || bestLater.laterPicks.length > bestToday.todayPicks.length || bestLater.laterSum < bestToday.todaySum)) {
+      const diff = bestToday && bestLater.laterPicks.length === bestToday.todayPicks.length ? bestToday.todaySum - bestLater.laterSum : null;
+      totalHtml += `<details style="border:1px solid var(--line);border-radius:12px;padding:12px"><summary style="display:flex;align-items:center;gap:10px"><div class="grow"><div class="small" style="color:var(--hot-ink);font-weight:700">${md(bestLater.lastDay)}まで待てるなら</div><div style="font-size:15px;font-weight:500">${esc(bestLater.s.name)}</div><div class="small">${bestLater.laterPicks.length}/${words.length}品</div></div><div style="text-align:right"><div style="font-size:20px;font-weight:700">${yen(bestLater.laterSum)}</div>${diff > 0 ? `<div class="small">−${Math.round(diff)}円</div>` : ''}</div></summary><div class="small" style="margin-top:8px">${breakdown(bestLater.laterPicks)}</div></details>`;
+    }
+    const others = totals.filter((x) => x !== bestToday && x !== bestLater);
+    if (others.length) totalHtml += others.map((x) => `<div style="display:flex;justify-content:space-between;font-size:14px;padding:0 4px"><span>${esc(x.s.name)}</span><span>${x.todayPicks.length ? yen(x.todaySum) + ` <span class="small">(${x.todayPicks.length}品)</span>` : '<span class="small">今日は該当なし</span>'}</span></div>`).join('');
+  }
+  return `${header()}
+  <section class="card pad" aria-label="買い物リスト">
+    <div class="secthead"><h2>買い物リスト</h2><span class="small">${words.length}品</span></div>
+    <div class="chips">${words.map((w, k) => `<span class="listchip">${esc(w)}<button data-del="${k}" aria-label="${esc(w)}をリストから外す">×</button></span>`).join('')}</div>
+    <form data-form="list" style="display:flex;gap:8px"><label class="field" style="flex:1;height:44px"><span class="hide">追加する品</span><input name="w" placeholder="品名を追加(例: 牛乳)" autocomplete="off"></label><button class="ghost" type="submit">追加</button></form>
+    ${totalHtml}
+  </section>
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <div class="secthead"><h2>今日・明日で終わる特売</h2><button class="chip" data-tab="mustbuy" style="height:30px">マストバイ ›</button></div>
+    <div class="list">${ending.length ? ending.map((i) => itemRow(i)).join('') : '<div class="empty">今日・明日で終わる特売はありません</div>'}</div>
+  </section>
+  <p class="note">価格は税込(小数は四捨五入して表示)</p>`;
+}
+
+function viewMustbuy() {
+  const t = today();
+  const st = stores();
+  const all = items().filter((i) => state.mbStore === 'all' || i.storeId === state.mbStore);
+  const chips = `<div class="chips"><button class="chip ${state.mbStore === 'all' ? 'on' : ''}" data-mbstore="all">すべて</button>${st.map((s) => `<button class="chip ${state.mbStore === s.id ? 'on' : ''}" data-mbstore="${s.id}">${esc(s.short)}</button>`).join('')}</div>`;
+  let body = '';
+  if (state.mbView === 'pick') {
+    // 期限ごとに。安さの目安: 同じ一般名で他店より安い・いつもより安い・まとめ買い・数量限定
+    const groups = new Map();
+    const byGroup = new Map();
+    for (const i of items()) if (i.price != null) { (byGroup.get(i.group) || byGroup.set(i.group, []).get(i.group)).push(i); }
+    const reason = (i) => {
+      const peers = (byGroup.get(i.group) || []).filter((p) => p.storeId !== i.storeId);
+      const r = [];
+      const ud = usualDiscount(i); if (ud) r.push(`いつもより${ud.pct}%安い`);
+      if (peers.length && peers.every((p) => cmpVal(p) > cmpVal(i))) r.push(`${new Set(peers.map((p) => p.storeId)).size + 1}店で最安`);
+      if (i.multiBuy) r.push(`${i.multiBuy.qty}点で${yen(i.multiBuy.price)}`);
+      if (/限り|限定/.test(i.condition || '')) r.push('数量限定');
+      return r;
+    };
+    const picks = all.filter((i) => !i.needsReview && i.price != null).map((i) => ({ i, r: reason(i) })).filter((x) => x.r.length || x.i.to === t || x.i.to === addDays(t, 1));
+    for (const x of picks) {
+      const key = x.i.to === t ? '今日まで' : x.i.to === addDays(t, 1) ? '明日まで' : x.i.from > t ? `${md(x.i.from)}から` : `${md(x.i.to)}まで`;
+      (groups.get(key) || groups.set(key, []).get(key)).push(x);
+    }
+    const order = [...groups.keys()].sort((a, b) => (a === '今日まで' ? -2 : a === '明日まで' ? -1 : 0) - (b === '今日まで' ? -2 : b === '明日まで' ? -1 : 0));
+    body = order.length ? order.map((k) => `<section style="display:flex;flex-direction:column;gap:8px"><h2>${esc(k)}</h2><div class="list">${groups.get(k).slice(0, 12).map((x) => itemRow({ ...x.i, condition: x.r.join('・') || x.i.condition })).join('')}</div></section>`).join('') : '<div class="card empty">今は特売が見つかりません</div>';
+  } else {
+    const rated = all.map((i) => {
+      const ud = usualDiscount(i);
+      if (ud) return { i, pct: ud.pct, line: `いつもの値段 ${yen(ud.median)} → ${i.unit ? yen(i.unit.value) + '(' + i.unit.label + ')' : yen(i.price)}` };
+      if (i.discountPercent) return { i, pct: i.discountPercent, line: 'チラシに割引率だけ書かれています(値段はレジで)' };
+      return null;
+    }).filter(Boolean).sort((a, b) => b.pct - a.pct);
+    body = `<div class="list">${rated.length ? rated.map((x) => `<div class="row"><span class="badge ${x.pct >= 30 ? 'b-hot' : 'b-soon'}" style="font-size:15px;padding:6px 0;width:56px;text-align:center">−${x.pct}%</span><div class="grow"><div class="small" style="color:var(--green);font-weight:700">${esc(storeById(x.i.storeId).short)}</div><div class="name">${esc(x.i.name)}</div><div class="small">${esc(x.line)}</div></div>${whenBadge(x.i)}</div>`).join('') : '<div class="empty">まだありません</div>'}</div>
+    <div class="warn" style="background:#fff;color:var(--sub2);border:1px dashed #A9B1AC">定価はチラシにほとんど載っていないので、毎日の価格を記録して「いつもの値段」がわかった品(記録3回以上)から並べます。</div>`;
+  }
+  return `<div><div class="meta">チラシから選んだ、今買うべき品</div><h1>マストバイ</h1></div>
+  <div class="seg" role="group" aria-label="並べ方"><button class="${state.mbView === 'pick' ? 'on' : ''}" data-mbview="pick" aria-pressed="${state.mbView === 'pick'}">おすすめ</button><button class="${state.mbView === 'rate' ? 'on' : ''}" data-mbview="rate" aria-pressed="${state.mbView === 'rate'}">値下げ率が高い順</button></div>
+  ${chips}${body}`;
+}
+
+function viewSearch() {
+  const q = state.query.trim();
+  const list = items().filter((i) => (!state.cat || i.category === state.cat) && matches(i, q));
+  const groups = new Map();
+  for (const i of list) (groups.get(i.group) || groups.set(i.group, []).get(i.group)).push(i);
+  const cats = [...new Set(items().map((i) => i.category))].sort();
+  const cards = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 40).map(([g, arr]) => {
+    const labels = new Set(arr.map((i) => i.unit?.label || ''));
+    const byUnit = labels.size === 1 && [...labels][0];
+    const rows = arr.slice().sort((a, b) => (byUnit ? cmpVal(a) - cmpVal(b) : (a.price ?? 1e9) - (b.price ?? 1e9)));
+    const stores = new Set(arr.map((i) => i.storeId)).size;
+    return `<div class="list"><div class="secthead" style="padding:12px 14px 6px"><span style="font-size:15px;font-weight:700">${esc(g)}</span><span class="small">${stores}店・${arr.length}件${byUnit ? '・' + esc(byUnit) + 'で比較' : ''}</span></div>
+    ${rows.map((i, k) => `<div class="row ${k === 0 && rows.length > 1 && i.price != null ? 'best' : ''}"><span class="rank">${k + 1}</span><div class="grow"><div class="name">${esc(storeById(i.storeId).short)}</div><div class="small">${esc([i.name !== g ? i.name : null, i.size, i.origin].filter(Boolean).join('・'))}</div></div>
+      <div style="text-align:right"><div class="price">${i.price != null ? yen(i.price) : (i.discountPercent ? '−' + i.discountPercent + '%' : '')}</div>${i.unit ? `<div class="small">${yen(i.unit.value)}/${esc(i.unit.label.replace('あたり', ''))}</div>` : ''}${i.multiBuy ? `<div class="small">${i.multiBuy.qty}点${yen(i.multiBuy.price)}</div>` : ''}<div>${whenBadge(i)}</div></div></div>`).join('')}
+    ${stores > 1 && !byUnit ? '<div class="small" style="padding:8px 14px 12px">量や銘柄が違うことがあるので、内容も確かめてください</div>' : ''}</div>`;
+  }).join('');
+  return `<h1>商品をさがす</h1>
+  <label class="field">${svg('search', 20, 'var(--sub)')}<span class="hide">欲しい商品</span><input id="q" type="search" placeholder="いちご、鶏肉、牛乳…" value="${esc(state.query)}" autocomplete="off"></label>
+  <div class="chips scroll"><button class="chip ${!state.cat ? 'on' : ''}" data-cat="">すべて</button>${cats.map((c) => `<button class="chip ${state.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="secthead"><h2>価格比較表</h2><span class="small">${groups.size}品・安い順</span></div>
+  ${cards || '<div class="card empty">見つかりませんでした</div>'}
+  <p class="note">価格は税込。同じ単位のときは単価で比べています</p>`;
+}
+
+function viewFlyers() {
+  const d = state.data;
+  const review = items().filter((i) => i.needsReview);
+  const srcName = { tokubai: 'トクバイ', official: '公式サイト', text: '文字データ' };
+  const cards = (d?.stores || []).filter((s) => !hidden().has(s.id)).map((s) => `<div class="card pad">
+    <div class="secthead"><span style="font-size:15px;font-weight:700">${esc(s.name)}</span><span class="badge ${s.source === 'official' ? 'b-soon' : 'b-gray'}">${esc(srcName[s.source] || '取得なし')}${s.textItems ? '+文字' : ''}</span></div>
+    ${s.error ? `<div class="warn">${esc(s.error)}</div>` : ''}
+    ${(s.leaflets || []).map((l) => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>${l.from ? md(l.from) + (l.to && l.to !== l.from ? '〜' + md(l.to) : 'のみ') : '期間はチラシ内'}</span><span>${l.skipped ? `<span class="small">${esc(l.skipped)}</span>` : `${l.itemCount}品${l.reviewCount ? `(要確認${l.reviewCount})` : ''}`} ${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">チラシ ›</a>` : ''}</span></div>`).join('')}
+    ${s.textItems ? `<div class="small">店舗ページの文字から ${s.textItems}品</div>` : ''}
+  </div>`).join('');
+  return `<div><div class="meta">${d ? (d.demo ? 'デモデータ' : md(d.today) + 'の朝に取得') : ''}</div><h1>チラシ</h1></div>
+  ${cards}
+  <section style="display:flex;flex-direction:column;gap:8px"><div class="secthead"><h2>要確認の品</h2><span class="small" style="color:var(--hot-ink);font-weight:700">${review.length}品</span></div>
+  <div class="list">${review.length ? review.map((i) => { const lf = (storeById(i.storeId).leaflets || []).find((l) => l.id === i.leafletId); return `<div class="row" style="background:var(--hot-bg)"><div class="grow"><div class="name">${esc(i.name)}</div><div class="small" style="color:var(--sub2)">${esc(storeById(i.storeId).short)}・${esc(i.reviewReason || '読み取りに自信がない')}</div></div>${lf?.url ? `<a class="ghost" style="display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--hot-ink);border-color:var(--hot)" href="${esc(lf.url)}" target="_blank" rel="noopener">チラシで見る</a>` : ''}</div>`; }).join('') : '<div class="empty">ありません</div>'}</div></section>`;
+}
+
+function viewNotes() {
+  const h = state.data?.history || {};
+  const q = state.noteQuery.trim();
+  const keys = Object.keys(h).filter((k) => !q || k.includes(q)).sort((a, b) => h[b].length - h[a].length).slice(0, 60);
+  const t = today();
+  const weeks = [...Array(8)].map((_, k) => addDays(t, -7 * (7 - k)));
+  const cards = keys.map((k) => {
+    const recs = h[k];
+    const label = recs[recs.length - 1].label;
+    const same = recs.filter((r) => r.label === label);
+    const min = same.reduce((a, r) => (r.value < a.value ? r : a), same[0]);
+    const latest = same.filter((r) => r.date === same[same.length - 1].date).reduce((a, r) => (r.value < a.value ? r : a));
+    const days = new Set(same.map((r) => r.date)).size;
+    const wk = weeks.map((w, idx) => { const end = idx === 7 ? addDays(t, 1) : weeks[idx + 1]; const v = same.filter((r) => r.date >= w && r.date < end).map((r) => r.value); return v.length ? Math.min(...v) : null; });
+    const max = Math.max(...wk.filter((v) => v != null), 1);
+    return `<details class="card pad"><summary style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="grow"><div class="name">${esc(k)}</div><div class="small">記録${days}日・${esc(label)}</div></div><div style="text-align:right"><div class="small">底値</div><div class="price">${yen(min.value)}</div><div class="small">${esc(storeById(min.storeId).short)} ${md(min.date)}</div></div></summary>
+      <div class="bars" role="img" aria-label="${esc(k)}の週ごとの最安値">${wk.map((v, idx) => v == null ? '<div class="none"></div>' : `<div class="${idx === 7 ? 'cur' : ''}" style="height:${Math.max(6, (v / max) * 100)}%"></div>`).join('')}</div>
+      <div class="small" style="display:flex;justify-content:space-between"><span>8週前</span><span>今週</span></div>
+      <div class="small">最新: ${esc(latest.name)} ${yen(latest.value)}(${esc(storeById(latest.storeId).short)}・${md(latest.date)})${days < 20 ? '<br>記録がまだ少ないので、いつもの値段・底値は目安です' : ''}</div></details>`;
+  }).join('');
+  return `<div><div class="meta">価格の記録</div><h1>底値ノート</h1></div>
+  <label class="field">${svg('search', 20, 'var(--sub)')}<span class="hide">品名でしぼりこむ</span><input id="nq" type="search" placeholder="品名でしぼりこむ" value="${esc(state.noteQuery)}" autocomplete="off"></label>
+  ${cards || '<div class="card empty">まだ記録がありません</div>'}`;
+}
+
+function viewSettings() {
+  const d = state.data;
+  const h = hidden();
+  const all = d?.stores || [];
+  const kinds = [['super', 'スーパー'], ['drug', 'ドラッグストア']];
+  return `<div style="display:flex;align-items:center;gap:4px"><button class="iconbtn" style="border:none" data-act="close" aria-label="戻る">${svg('back', 22)}</button><h1 style="font-size:20px;margin:0">お店と設定</h1></div>
+  <section class="card pad"><h2>地域</h2>
+    <div style="display:flex;align-items:center;gap:10px">${svg('pin', 22, 'var(--green)')}<div class="grow"><div class="small">基準の場所</div><div style="font-size:15px;font-weight:700">${esc(d?.area?.name || '未設定')}${d?.area?.line ? '(' + esc(d.area.line) + ')' : ''}</div></div></div>
+    <div class="small">地域や取得するお店は、リポジトリの config.json で変えられます(README参照)。変えた次の朝から反映されます。</div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:8px"><div class="secthead"><h2>表示するお店</h2><span class="small" style="color:var(--green);font-weight:700">${all.filter((s) => !h.has(s.id)).length}店を表示中</span></div>
+    <div class="chips">${kinds.map(([k, n]) => `<button class="chip ${state.storeFilter === k ? 'on' : ''}" data-sf="${k}">${n} ${all.filter((s) => s.kind === k && !h.has(s.id)).length}</button>`).join('')}</div>
+    <div class="list">${all.filter((s) => s.kind === state.storeFilter).map((s) => `<label class="row" style="cursor:pointer;min-height:56px"><input type="checkbox" data-store="${s.id}" ${h.has(s.id) ? '' : 'checked'} style="width:22px;height:22px;margin:0;accent-color:var(--green)"><div class="grow"><div class="name">${esc(s.name)}</div><div class="small">${esc({ tokubai: 'トクバイから取得', official: '公式サイトから取得' }[s.source] || 'チラシなし')}${s.hours ? '・' + esc(s.hours) : ''}</div></div></label>`).join('') || '<div class="empty">ありません</div>'}</div>
+  </section>
+  <section class="card pad"><h2>合言葉</h2>
+    <div class="small">データは暗号化して置いてあります。GitHub に登録した DATA_PASSPHRASE と同じ合言葉を入れると開けます(この端末にだけ保存)。</div>
+    <form data-form="pass" style="display:flex;gap:8px"><label class="field" style="flex:1"><span class="hide">合言葉</span><input name="p" type="password" autocomplete="current-password" placeholder="合言葉" value="${esc(store.get(LS.pass, ''))}"></label><button class="primary" type="submit">保存</button></form>
+    ${state.error ? `<div class="warn">${esc(state.error)}</div>` : ''}
+    <div class="small">${d && !d.demo ? `データ: ${new Date(d.generatedAt).toLocaleString('ja-JP')} 作成・${(d.items || []).length}品` : ''}</div>
+  </section>
+  <section class="card pad"><h2>デモ</h2>
+    <div class="small">架空のお店と価格で、画面の動きだけ試せます。</div>
+    <button class="ghost" data-act="demo">${store.get(LS.demo, false) ? 'デモをやめて自分のデータを見る' : 'デモデータで試す'}</button>
+  </section>`;
+}
+
+function viewWelcome() {
+  return `<div><h1>特売チェック</h1><div class="meta">近くのスーパーとドラッグストアのチラシを比べるアプリ</div></div>
+  ${state.loading ? '<div class="card empty">読み込み中…</div>' : `
+  <section class="card pad"><h2>はじめに</h2><div class="small">GitHub に登録した合言葉(DATA_PASSPHRASE)を入れてください。</div>
+  <form data-form="pass" style="display:flex;gap:8px"><label class="field" style="flex:1"><span class="hide">合言葉</span><input name="p" type="password" autocomplete="current-password" placeholder="合言葉"></label><button class="primary" type="submit">開く</button></form>
+  ${state.error ? `<div class="warn">${esc(state.error)}</div>` : ''}</section>
+  <section class="card pad"><h2>まず試してみる</h2><div class="small">架空のお店と価格で、画面の動きを見られます。</div><button class="ghost" data-act="demo">デモデータで試す</button></section>`}`;
+}
+
+const TABS = [['home', 'ホーム', 'home'], ['mustbuy', 'マストバイ', 'star'], ['search', '検索', 'search'], ['flyers', 'チラシ', 'flyer'], ['notes', '底値', 'chart']];
+
+function render() {
+  const focusId = document.activeElement?.id;
+  const caret = document.activeElement?.selectionStart;
+  let html;
+  if (state.settings) html = viewSettings();
+  else if (!state.data) html = viewWelcome();
+  else html = ({ home: viewHome, mustbuy: viewMustbuy, search: viewSearch, flyers: viewFlyers, notes: viewNotes })[state.tab]();
+  if (state.data && !state.settings && state.error) html = `<div class="warn">${esc(state.error)}</div>` + html;
+  $app.innerHTML = html;
+  $tabs.classList.toggle('hide', !state.data || state.settings);
+  $tabs.innerHTML = TABS.map(([k, n, ic]) => `<button class="${state.tab === k ? 'on' : ''}" data-tab="${k}" ${state.tab === k ? 'aria-current="page"' : ''}>${svg(ic)}${n}</button>`).join('');
+  if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { el.setSelectionRange(caret, caret); } catch {} } }
+}
+
+// ===== 操作 =====
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button, [data-tab]');
+  if (!b) return;
+  const ds = b.dataset;
+  if (ds.tab) { state.tab = ds.tab; state.settings = false; render(); scrollTo(0, 0); }
+  else if (ds.act === 'settings') { state.settings = true; render(); scrollTo(0, 0); }
+  else if (ds.act === 'close') { state.settings = false; render(); }
+  else if (ds.act === 'reload') load(true);
+  else if (ds.act === 'demo') { store.set(LS.demo, !store.get(LS.demo, false)); state.settings = false; load(); }
+  else if (ds.add != null) { const l = store.get(LS.list, ['いちご', '鶏もも肉', 'みかん']); if (!l.includes(ds.add)) { l.push(ds.add); store.set(LS.list, l); } b.innerHTML = '✓'; b.setAttribute('aria-label', '追加しました'); }
+  else if (ds.del != null) { const l = store.get(LS.list, ['いちご', '鶏もも肉', 'みかん']); l.splice(Number(ds.del), 1); store.set(LS.list, l); render(); }
+  else if (ds.mbstore) { state.mbStore = ds.mbstore; render(); }
+  else if (ds.mbview) { state.mbView = ds.mbview; render(); }
+  else if (ds.cat != null) { state.cat = ds.cat; render(); }
+  else if (ds.sf) { state.storeFilter = ds.sf; render(); }
+});
+document.addEventListener('change', (e) => {
+  const id = e.target.dataset?.store;
+  if (id) { const h = hidden(); e.target.checked ? h.delete(id) : h.add(id); store.set(LS.hidden, [...h]); render(); }
+});
+// 日本語入力(変換中)の途中で描き直すと入力が壊れるので、確定してから反映する
+function onType(e) {
+  if (e.isComposing) return;
+  if (e.target.id === 'q') { state.query = e.target.value; render(); }
+  if (e.target.id === 'nq') { state.noteQuery = e.target.value; render(); }
+}
+document.addEventListener('input', onType);
+document.addEventListener('compositionend', onType);
+document.addEventListener('submit', (e) => {
+  const f = e.target.dataset.form;
+  if (!f) return;
+  e.preventDefault();
+  if (f === 'list') { const w = e.target.w.value.trim(); if (w) { const l = store.get(LS.list, ['いちご', '鶏もも肉', 'みかん']); if (!l.includes(w)) l.push(w); store.set(LS.list, l); } render(); }
+  if (f === 'pass') { store.set(LS.pass, e.target.p.value); store.set(LS.demo, false); state.settings = false; load(true); }
+});
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+load();
+</script>
+</body>
+</html>

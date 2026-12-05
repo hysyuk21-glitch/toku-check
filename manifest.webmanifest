@@ -1,0 +1,16 @@
+{
+  "name": "特売チェック",
+  "short_name": "特売チェック",
+  "description": "近くのスーパーとドラッグストアのチラシを比べて、一番安い店がわかる",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F6F3",
+  "theme_color": "#1F6B45",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

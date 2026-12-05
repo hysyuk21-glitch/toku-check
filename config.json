@@ -1,0 +1,40 @@
+{
+  "area": { "name": "行徳駅", "line": "東京メトロ東西線", "tokubaiStation": "https://tokubai.co.jp/transit/rail_lines/station_groups/5160" },
+  "maxLeafletsPerStore": 4,
+  "useShopPageText": true,
+  "stores": [
+    {
+      "id": "maruetsu-gyotoku-ekimae",
+      "name": "マルエツ 行徳駅前店",
+      "short": "マルエツ",
+      "kind": "super",
+      "source": "auto",
+      "tokubai": { "chain": "マルエツ", "shopId": "3523" },
+      "hours": "24時間営業"
+    },
+    {
+      "id": "ysmart-gyotoku",
+      "name": "ワイズマート 行徳店",
+      "short": "ワイズ",
+      "kind": "super",
+      "source": "auto",
+      "tokubai": { "chain": "ワイズマート", "shopId": "268035" }
+    },
+    {
+      "id": "seiyu-gyotoku",
+      "name": "西友 行徳店",
+      "short": "西友",
+      "kind": "super",
+      "source": "official",
+      "official": { "type": "seiyu", "keyword": "行徳" }
+    },
+    {
+      "id": "sugi-gyotoku",
+      "name": "スギドラッグ 行徳店",
+      "short": "スギ",
+      "kind": "drug",
+      "source": "auto",
+      "tokubai": { "chain": "スギドラッグ", "shopId": "127021" }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tokubai-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "特売チェック: 近くのスーパーとドラッグストアのチラシを毎朝読み取って比べる個人用アプリ",
+  "scripts": {
+    "fetch": "node scripts/run.mjs",
+    "seed": "node scripts/seed-from-csv.mjs seed/2026-12-05.csv",
+    "test": "node --test scripts/test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

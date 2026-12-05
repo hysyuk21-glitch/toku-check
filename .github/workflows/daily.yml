@@ -1,0 +1,40 @@
+name: 毎朝のチラシ取得
+
+on:
+  schedule:
+    - cron: '43 20 * * *'   # 毎朝 5:43(日本時間)
+  workflow_dispatch:         # Actions 画面から手動でも実行できる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: チラシを取得して読み取る
+        run: node scripts/run.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATA_PASSPHRASE: ${{ secrets.DATA_PASSPHRASE }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          MAX_TILES_PER_RUN: ${{ vars.MAX_TILES_PER_RUN }}
+      - name: データを保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "チラシデータを更新 $(TZ=Asia/Tokyo date +%F)"
+          git push
