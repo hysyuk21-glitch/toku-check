@@ -23,6 +23,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: 秘密の値が登録されているか確認
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATA_PASSPHRASE: ${{ secrets.DATA_PASSPHRASE }}
+        run: |
+          missing=""
+          [ -n "$ANTHROPIC_API_KEY" ] || missing="$missing ANTHROPIC_API_KEY"
+          [ -n "$DATA_PASSPHRASE" ] || missing="$missing DATA_PASSPHRASE"
+          if [ -n "$missing" ]; then
+            echo "::error::Settings → Secrets and variables → Actions の Repository secrets に次を登録してください:$missing"
+            exit 1
+          fi
       - name: チラシを取得して読み取る
         run: node scripts/run.mjs
         env:
