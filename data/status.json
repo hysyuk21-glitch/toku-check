@@ -1,39 +1,39 @@
 {
-  "generatedAt": "2026-12-29T05:13:49.196Z",
+  "generatedAt": "2026-12-29T05:30:57.949Z",
   "today": "2026-12-29",
-  "tilesUsed": 38,
+  "tilesUsed": 98,
   "usage": {
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 290734,
+    "output_tokens": 106283
   },
   "stores": [
     {
       "name": "マルエツ 行徳駅前店",
       "source": "tokubai",
-      "leaflets": 0,
-      "items": 0,
-      "error": "Claude API エラー 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"tool_choice: type \\\"tool\\\" and \\\"any\\\" are not supported for this model.\"},\"request_id\":\"req_011CiVSkF1cGgKfgvAQEkNgd\"}"
+      "leaflets": 4,
+      "items": 220,
+      "error": null
     },
     {
       "name": "ワイズマート 行徳店",
       "source": "tokubai",
-      "leaflets": 0,
-      "items": 0,
-      "error": "Claude API エラー 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"tool_choice: type \\\"tool\\\" and \\\"any\\\" are not supported for this model.\"},\"request_id\":\"req_011CiVSmMs98Yp1cG7SJPtLU\"}"
+      "leaflets": 2,
+      "items": 97,
+      "error": null
     },
     {
       "name": "西友 行徳店",
       "source": "official",
-      "leaflets": 0,
+      "leaflets": 1,
       "items": 0,
-      "error": "Claude API エラー 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"tool_choice: type \\\"tool\\\" and \\\"any\\\" are not supported for this model.\"},\"request_id\":\"req_011CiVSmrQNjnUuciu7nxt8h\"}"
+      "error": null
     },
     {
       "name": "スギドラッグ 行徳店",
       "source": "tokubai",
-      "leaflets": 0,
-      "items": 0,
-      "error": "Claude API エラー 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"tool_choice: type \\\"tool\\\" and \\\"any\\\" are not supported for this model.\"},\"request_id\":\"req_011CiVSobCsnGNtiLmboYmte\"}"
+      "leaflets": 4,
+      "items": 105,
+      "error": null
     }
   ]
 }
