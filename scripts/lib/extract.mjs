@@ -77,14 +77,18 @@ async function callClaude(content) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 16000,
+        // 新しいモデル(Sonnet 5.5 など)は tool_choice で特定のツールを強制できない(400になる)ため、
+        // auto にして、system で record_items を必ず使うよう指示する。
+        system: '読み取った結果は、文章で答えずに必ず record_items ツールを1回だけ呼んで記録してください。記録する商品がないときは items を空の配列にして呼んでください。',
         tools: [TOOL],
-        tool_choice: { type: 'tool', name: 'record_items' },
+        tool_choice: { type: 'auto' },
         messages: [{ role: 'user', content }]
       })
     });
     if (res.ok) {
       const body = await res.json();
-      const use = body.content.find((c) => c.type === 'tool_use');
+      const use = body.content.find((c) => c.type === 'tool_use' && c.name === 'record_items');
+      if (!use) console.warn(`record_items が呼ばれませんでした(stop_reason: ${body.stop_reason})`);
       return { result: use?.input || { items: [] }, usage: body.usage };
     }
     const text = await res.text();
