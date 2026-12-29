@@ -25,7 +25,8 @@ async function loadPrevious(pass) {
 
 async function main() {
   const pass = process.env.DATA_PASSPHRASE;
-  if (!pass) throw new Error('DATA_PASSPHRASE がありません');
+  if (!pass) throw new Error('DATA_PASSPHRASE がありません(Actions の Repository secrets に登録してください)');
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY がありません(Actions の Repository secrets に登録してください)');
   const config = JSON.parse(await readFile('config.json', 'utf8'));
   const today = todayJst();
   const prev = await loadPrevious(pass);
